@@ -180,7 +180,6 @@
 
   input::placeholder { color: var(--text-muted); opacity: 0.6; }
 
-  /* ---- BUTTONS ---- */
   .btn {
     width: 100%;
     padding: 14px;
@@ -223,7 +222,6 @@
     transform: translateY(-1px);
   }
 
-  /* ---- DIVIDER ---- */
   .divider {
     display: flex;
     align-items: center;

@@ -10,13 +10,11 @@ use PHPOpenSourceSaver\JWTAuth\Facades\JWTAuth;
 
 class SocialAuthController extends Controller
 {
-    // Redirige vers Google
     public function redirect($provider)
     {
         return Socialite::driver($provider)->stateless()->redirect();
     }
 
-    // Callback après authentification Google
     public function callback($provider)
     {
 try {
@@ -28,7 +26,6 @@ try {
     ], 401);
 }
 
-        // Trouve ou crée l'utilisateur
         $user = User::updateOrCreate(
             ['email' => $socialUser->getEmail()],
             [
@@ -39,7 +36,6 @@ try {
             ]
         );
 
-        // Génère le token JWT
         $token = JWTAuth::fromUser($user);
 
         return response()->json([

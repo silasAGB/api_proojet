@@ -58,7 +58,6 @@ class AuthController extends Controller
         if (!$token = auth()->attempt($credentials)) {
             return response()->json(['error' => 'Email ou mot de passe incorrect'], 401);
         }
-
         return response()->json([
             'message'    => 'Connexion réussie',
             'token'      => $token,
