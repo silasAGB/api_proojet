@@ -11,14 +11,16 @@ class Utilisateur extends Model
 
     protected $table = 'utilisateurs';
 
-    protected $fillable = [
-        'nom',
-        'prenom',
-        'email',
-        'password',
-        'telephone',
-        'actif',
-    ];
+   protected $fillable = [
+    'nom',
+    'prenom',
+    'email',
+    'password',
+    'telephone',
+    'actif',
+    'google_id',  // ← ajouter
+    'avatar',     // ← ajouter
+];
 
     protected $hidden = [
         'password',
